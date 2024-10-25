@@ -1,6 +1,6 @@
----
-tags:
-  - crate
-  - rust
-url: https://crates.io/crates/toml
----
+[//]: # (---)
+[//]: # (tags:)
+[//]: # (  - crate)
+[//]: # (  - rust)
+[//]: # (url: https://crates.io/crates/toml)
+[//]: # (---)

@@ -1,8 +1,8 @@
----
-tags:
-  - cog
-  - draft
----
+[//]: # (---)
+[//]: # (tags:)
+[//]: # (  - cog)
+[//]: # (  - draft)
+[//]: # (---)
 ## Overview
 Boundaries are the input and output boundaries of the API. This is where the implementation for conversion between entities and input and output models.
 ## Implementation Types
