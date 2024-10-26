@@ -1,0 +1,6 @@
+---
+tags:
+  - adapter-layer
+  - module
+---
+
