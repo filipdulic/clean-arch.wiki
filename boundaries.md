@@ -8,10 +8,10 @@ Boundaries are the input and output serialization/deserialization boundaries of 
 ## Implementation Types
 
 ### String
-#### [[json-boundary|JSON boundary]]
-#### [[toml-boundary|TOML boundary]]
+#### [JSON boundary](json-boundary)
+#### [TOML boundary](toml-boundary)
 ### Binary
-#### [[protobuf-boundary|protobuf boundary]]
+#### [protobuf boundary](protobuf-boundary)
 ## Folder Structure
 - Boundary
 	- root
