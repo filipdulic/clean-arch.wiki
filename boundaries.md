@@ -4,8 +4,9 @@
 [//]: # (  - draft)
 [//]: # (---)
 ## Overview
-Boundaries are the input and output boundaries of the API. This is where the implementation for conversion between entities and input and output models.
+Boundaries are the input and output serialization/deserialization boundaries of the API. This is where the implementation for conversion between usecase Request/Result<Response, Error> and input and output serialization objects..
 ## Implementation Types
+
 ### String
 #### [[json-boundary|JSON boundary]]
 #### [[toml-boundary|TOML boundary]]
