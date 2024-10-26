@@ -1,8 +1,8 @@
-[//]: # (---)
-[//]: # (tags:)
-[//]: # (  - json)
-[//]: # (  - boundary)
-[//]: # (parsing crate:)
-[//]: # (  - "[[serde]]")
-[//]: # (  - "[[serde-json]]")
-[//]: # (---)
+---
+tags:
+  - json
+  - boundary
+parsing crate:
+  - "[[serde]]"
+  - "[[serde-json]]"
+---

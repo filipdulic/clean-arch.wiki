@@ -1,8 +1,8 @@
-[//]: # (---)
-[//]: # (tags:)
-[//]: # (  - toml)
-[//]: # (  - boundary)
-[//]: # (parsing crate:)
-[//]: # (  - "[[toml]]")
-[//]: # (---)
+---
+tags:
+  - toml
+  - boundary
+parsing crate:
+  - "[[toml]]"
+---
 
