@@ -7,6 +7,7 @@
 ## Folder / Module Structure
 - [ adapter](adapter%20module)
 	- [ model](adapter_model%20module)
+		- mod.rs
 		- [ view](adapter_model_view%20module)
 			- mod.rs
 			- entity
@@ -18,6 +19,7 @@
 		- concrete-boundary.rs
 	- [ controller](adapter_controller%20module)
 		- mod.rs
+		- entity
 	- api.rs - defines the generic API
 	- db.rs - defines the Db trait
 	- mod.rs
