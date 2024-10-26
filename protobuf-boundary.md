@@ -1,7 +1,7 @@
----
-tags:
-  - boundary
-  - protobuf
-parsing crate:
-  - "[[prost]]"
----
+[//]: # (---)
+[//]: # (tags:)
+[//]: # (  - boundary)
+[//]: # (  - protobuf)
+[//]: # (parsing crate:)
+[//]: # (  - "[[prost]]")
+[//]: # (---)

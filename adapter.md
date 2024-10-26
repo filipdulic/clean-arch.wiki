@@ -1,8 +1,8 @@
----
-tags:
-  - layer
-  - adapter-layer
----
+[//]: # (---)
+[//]: # (tags:)
+[//]: # (  - layer)
+[//]: # (  - adapter-layer)
+[//]: # (---)
 # Overview
 ## Folder / Module Structure
 - [[adapter module | adapter]]

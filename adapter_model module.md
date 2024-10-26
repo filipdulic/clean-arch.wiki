@@ -1,5 +1,5 @@
----
-tags:
-  - adapter-layer
-  - module
----
+[//]: # (---)
+[//]: # (tags:)
+[//]: # (  - adapter-layer)
+[//]: # (  - module)
+[//]: # (---)
