@@ -4,6 +4,7 @@ tags:
   - adapter-layer
 ---
 # Overview
+aSasaSasASsSsa saSSSSAsaSsSsaS aSasaSasASsSsa saSSSSAsaSsSsaS aSasaSasASsSsa saSSSSAsaSsSsaS aSasaSasASsSsa saSSSSAsaSsSsaS
 ## Folder / Module Structure
 - [ adapter](adapter%20module)
 	- [ model](adapter_model%20module)
@@ -26,25 +27,34 @@ tags:
 
 ## Code
 ```rust
-// use crate::application::usecase::Usecase;
+// application/usecase/mod.rs
 pub trait Usecase {
     type Request;
     type Response;
     type Error;
     fn exec(&self, req: Self::Request) -> Result<Self::Response, Self::Error>;
 }
+```
+
+```rust
+// adapter/boundry/mod.rs
 pub trait Ingester<D: Usecase> {
     type InputModel;
     type ParseError;
     fn ingest(&self, input: Self::InputModel) -> Result<D::Request, Self::ParseError>;
 }
+
 pub trait Presenter<D: Usecase> {
     type ViewModel;
     fn present(&self, data: Result<D::Response, D::Error>) -> Self::ViewModel;
 }
 
 pub trait Boundry<U: Usecase>: Ingester<U> + Presenter<U> {}
+```
 
+
+```rust
+// application/usecase/user/delete.rs
 impl<'d, D> Usecase for usecase::user::delete::Delete<'d, D>
 where
     D: repo::user::Repo,
@@ -56,7 +66,10 @@ where
         self.exec(req)
     }
 }
+```
 
+```rust
+// application/usecase/user/update.rs
 impl<'d, D> Usecase for usecase::user::update::Update<'d, D>
 where
     D: repo::user::Repo,
@@ -68,7 +81,22 @@ where
         self.exec(req)
     }
 }
+```
+
+```rust
+// adapter/model/input/user.rs
+pub struct UserUpdateInput {
+    id: String,
+    email: String,
+    username: String,
+    password: String,
+}
+```
+
+```rust
+// adapter/boundry/string.rs
 pub struct UserStringBoundry;
+
 impl<'r, R> Ingester<usecase::user::delete::Delete<'r, R>> for UserStringBoundry
 where
     R: repo::user::Repo,
@@ -84,6 +112,7 @@ where
             .map(|id| usecase::user::delete::Request { id: id.into() })
     }
 }
+
 impl<'r, R> Presenter<usecase::user::delete::Delete<'r, R>> for UserStringBoundry
 where
     R: repo::user::Repo,
@@ -103,13 +132,6 @@ where
 impl<'r, R> Boundry<usecase::user::delete::Delete<'r, R>> for UserStringBoundry where
     R: repo::user::Repo
 {
-}
-
-pub struct Input {
-    id: String,
-    email: String,
-    username: String,
-    password: String,
 }
 
 impl<'r, R> Ingester<usecase::user::update::Update<'r, R>> for UserStringBoundry
@@ -148,21 +170,34 @@ where
         }
     }
 }
+
 impl<'r, R> Boundry<usecase::user::update::Update<'r, R>> for UserStringBoundry where
     R: repo::user::Repo
 {
 }
+```
 
+
+```rust
+// adapter/controller/mod.rs
 pub struct Controller<'d, 'b, D, B> {
     db: &'d D,
     boundry: &'b B,
+}
+```
+
+```rust
+// adapter/controller/user.rs
+use application::usecase::user::{
+	delete::Delete,
+	update::Update,
 }
 
 impl<'d, 'b, D, B> Controller<'d, 'b, D, B>
 where
     D: repo::user::Repo,
-    B: Boundry<usecase::user::delete::Delete<'d, D>>
-        + Boundry<usecase::user::update::Update<'d, D>>,
+    B: Boundry<Delete<'d, D>>
+        + Boundry<Update<'d, D>>,
 {
     pub const fn new(db: &'d D, boundry: &'b B) -> Self {
         Self { db, boundry }
@@ -170,64 +205,40 @@ where
 
     pub fn delete_user(
         &self,
-        input: <B as Ingester<usecase::user::delete::Delete<'d, D>>>::InputModel,
-    ) -> <B as Presenter<usecase::user::delete::Delete<'d, D>>>::ViewModel {
-        let req =
-            <B as Ingester<usecase::user::delete::Delete<'d, D>>>::ingest(self.boundry, input);
-        let interactor = usecase::user::delete::Delete::new(self.db);
-        // TODO: figure out parse error mappint to viewModel better.
+        input: <B as Ingester<Delete<'d, D>>>::InputModel,
+    ) -> <B as Presenter<Delete<'d, D>>>::ViewModel {
+        let req = <B as Ingester<Delete<'d, D>>>::ingest(self.boundry, input);
+        let interactor = Delete::new(self.db);
         let res = match req {
             Ok(req) => interactor.exec(req),
-            Err(_) => Err(usecase::user::delete::Error::NotFound),
+            Err(_) => Err(model::Error::ParseError),
         };
-        <B as Presenter<usecase::user::delete::Delete<'d, D>>>::present(self.boundry, res)
+        <B as Presenter<Delete<'d, D>>>::present(self.boundry, res)
     }
     pub fn update_user(
         &self,
-        input: <B as Ingester<usecase::user::update::Update<'d, D>>>::InputModel,
-    ) -> <B as Presenter<usecase::user::update::Update<'d, D>>>::ViewModel {
+        input: <B as Ingester<Update<'d, D>>>::InputModel,
+    ) -> <B as Presenter<Update<'d, D>>>::ViewModel {
         let req =
-            <B as Ingester<usecase::user::update::Update<'d, D>>>::ingest(self.boundry, input);
-        let interactor = usecase::user::update::Update::new(self.db);
+            <B as Ingester<Update<'d, D>>>::ingest(self.boundry, input);
         let res = match req {
-            Ok(req) => interactor.exec(req),
-            Err(_) => Err(usecase::user::update::Error::Repo),
+            Ok(req) => Update::new(self.db).exec(req),
+            Err(_) => Err(model::Error::ParseError),
         };
-        <B as Presenter<usecase::user::update::Update<'d, D>>>::present(self.boundry, res)
+        <B as Presenter<Update<'d, D>>>::present(self.boundry, res)
     }
-}
 
-pub struct API<'d, D, B> {
-    db: &'d D,
-    boundry: B,
-}
-
-impl<'d, D, B> API<'d, D, B>
-where
-    D: repo::user::Repo + repo::signup_process::Repo + 'd,
-    B: Boundry<usecase::user::delete::Delete<'d, D>>
-        + Boundry<usecase::user::update::Update<'d, D>>,
-{
-    pub const fn new(db: &'d D, boundry: B) -> Self {
-        Self { db, boundry }
-    }
-    pub fn user_controller(&self) -> Controller<'d, '_, D, B> {
-        Controller::new(self.db, &self.boundry)
-    }
-}
-
-use crate::db::json_file::JsonFile;
-
-pub struct JsonFileApi<'d> {
-    db: &'d JsonFile,
-}
-impl<'d> JsonFileApi<'d> {
-    pub fn new(db: &'d JsonFile) -> Self {
-        Self { db }
-    }
-    pub fn api(&self) -> API<'d, JsonFile, UserStringBoundry> {
-        API::new(self.db, UserStringBoundry)
-    }
+	pub fn usecase<U:Usecase, >(&self, input: Ingester<U>::InputModel) -> P
+	where P: Presenter<U>::ViewModel
+	{
+		let req = Ingester<U>::ingest(self.boundary, input);
+		let res = match req {
+			// new must be in usecae, or have exec accept db, and usecase be unit struct.
+			Ok(req) => U::new(self.db).exec(req),
+			Err(_) => Err(model::Error<U>)
+		}
+		Presenter<U>::present(self.boundery, res)
+	}
 }
 
 ```
