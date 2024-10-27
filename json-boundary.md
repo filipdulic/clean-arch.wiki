@@ -3,6 +3,6 @@ tags:
   - json
   - boundary
 parsing crate:
-  - "[[serde]]"
-  - "[[serde-json]]"
+  - "[serde](serde.md)"
+  - "[serde-json](serde-json.md)"
 ---

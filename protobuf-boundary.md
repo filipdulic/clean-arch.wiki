@@ -3,5 +3,5 @@ tags:
   - boundary
   - protobuf
 parsing crate:
-  - "[[prost]]"
+  - "[prost](prost.md)"
 ---

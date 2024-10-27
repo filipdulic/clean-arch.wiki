@@ -6,8 +6,8 @@ tags:
 Welcome to the clean-arch wiki!
 
 ## Layers
-### [[adapter]]
+### [adapter](adapter)
 
 ## Cogs
-### [[boundaries]]
+### [boundaries](boundaries)
 

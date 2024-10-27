@@ -7,27 +7,27 @@ tags:
 # Overview
 ## Folder / Module Structure
 - root
-	- [[adapter_model module| model]]
+	- [ model](adapter_model%20module)
 		- mod.rs
-		- [[adapter_model_view module| view]]
+		- [ view](adapter_model_view%20module)
 			- mod.rs
 			- entity.1
 			- entity.2
 			- ...
 			- entity.N
-		- [[adapter_model_input module| input]]
+		- [ input](adapter_model_input%20module)
 			- mod.rs
 			- entity.1
 			- entity.2
 			- ...
 			- entity.N
-	- [[adapter_model_boundary module| boundary]]
+	- [ boundary](adapter_model_boundary%20module)
 		- mod.rs
 		- concrete-boundary.1
 		- concrete-boundary.1
 		- ...
 		- concrete-boundary.N
-	- [[adapter_controller module| controller]]
+	- [ controller](adapter_controller%20module)
 		- mod.rs
 	- api.rs - defines the generic API
 	- db.rs - defines the Db trait

@@ -7,13 +7,13 @@ tags:
 ## Folder / Module Structure
 - root
 	- mod.rs
-	- [[adapter_model_view module|view]]
+	- [view](adapter_model_view%20module)
 		- mod.rs
 		- entity.1
 		- entity.2
 		- ...
 		- entity.N
-	- [[adapter_model_input#20module]]
+	- [input](adapter_model_input#20module)
 		- mod.rs
 		- entity.1
 		- entity.2
