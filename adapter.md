@@ -1,8 +1,8 @@
-[//]: # (---)
-[//]: # (tags:)
-[//]: # (  - layer)
-[//]: # (  - adapter-layer)
-[//]: # (---)
+---
+tags:
+  - layer
+  - adapter-layer
+---
 # Overview
 aSasaSasASsSsa saSSSSAsaSsSsaS aSasaSasASsSsa saSSSSAsaSsSsaS aSasaSasASsSsa saSSSSAsaSsSsaS aSasaSasASsSsa saSSSSAsaSsSsaS
 ## Folder / Module Structure
